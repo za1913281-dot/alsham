@@ -365,7 +365,10 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .cat-page-head{display:flex;align-items:center;gap:.7rem;margin:.4rem 0 .7rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem}
 .cat-page-img{width:54px;height:54px;border-radius:14px;overflow:hidden;background:var(--card2);flex:0 0 auto}
 .cat-page-img img{width:100%;height:100%;object-fit:cover}
-.cat-page-tx{display:flex;flex-direction:column;gap:.15rem}
+.cat-page-tx{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.cat-page-row{display:flex;align-items:center;gap:.6rem}
+.cat-page-row small{color:var(--muted);font-size:.72rem}
+.cat-page-row .link{font-size:.72rem;padding:0;color:var(--gold-l)}
 .cat-page-tx h2{font-size:.95rem;color:var(--cream);margin:0}
 .cat-page-tx small{color:var(--muted);font-size:.72rem}
 .cat-page-tx .link{text-align:start;padding:0;font-size:.72rem}

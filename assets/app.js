@@ -198,11 +198,13 @@ function selectCat(id) {
     if (cat.img) { const i = el('img'); i.src = cat.img; i.alt = cat.name; img.appendChild(i); }
     const tx = el('div', 'cat-page-tx');
     tx.appendChild(el('h2', null, cat.name));
-    tx.appendChild(el('small', null, arNum(cat.items.length) + ' صنف'));
+    const row = el('div', 'cat-page-row');
+    row.appendChild(el('small', null, arNum(cat.items.length) + ' صنف'));
     const back = el('button', 'link', 'كل الأقسام');
     back.type = 'button';
     back.addEventListener('click', () => { head.hidden = true; selectCat('all'); });
-    tx.appendChild(back);
+    row.appendChild(back);
+    tx.appendChild(row);
     head.append(img, tx);
   } else {
     head.hidden = true;

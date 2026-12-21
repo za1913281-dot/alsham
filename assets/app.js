@@ -94,7 +94,7 @@ function renderHome() {
   CATS.forEach((c) => {
     const b = el('button', 'cat');
     const im = el('div', 'cat-img');
-    if (c.img) { const i = el('img'); i.src = c.img; i.alt = c.name; i.loading = 'lazy'; im.appendChild(i); }
+    if (c.img) { const i = el('img'); i.src = c.img; i.alt = c.name; i.loading = 'eager'; im.appendChild(i); }
     else im.textContent = '•';
     b.append(im, el('span', null, c.name));
     b.addEventListener('click', () => { goTab('menu'); selectCat(c.id); });
@@ -205,7 +205,7 @@ function renderMenuBody(catId, q) {
 function menuRow(cat, item) {
   const row = el('article', 'mrow');
   const im = el('div', 'mrow-img');
-  if (cat.img) { const i = el('img'); i.src = cat.img; i.alt = item.name; i.loading = 'lazy'; im.appendChild(i); }
+  if (cat.img) { const i = el('img'); i.src = cat.img; i.alt = item.name; i.loading = 'eager'; im.appendChild(i); }
   else im.textContent = '•';
   const b = el('div', 'mrow-b');
   b.appendChild(el('b', null, item.name));
@@ -299,7 +299,10 @@ function changeQty(key, d) {
 }
 
 function syncBadge() {
-  $('#cartCount').textContent = cartCount();
+  const n = cartCount();
+  const b = $('#cartCount');
+  b.textContent = n;
+  b.classList.toggle('hide', n === 0);
 }
 
 function renderCart() {

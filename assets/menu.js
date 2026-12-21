@@ -41,7 +41,7 @@ window.MENU={
   {
    "id": "sada",
    "name": "فراخ سادة",
-   "img": "img/mixed-grill.jpg",
+   "img": "img/shawarma-spit.jpg",
    "items": [
     {
      "name": "فرخة شواية سوري سادة",

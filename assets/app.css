@@ -79,7 +79,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 }
 
 /* banners */
-.banners{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--radius)}
+.banners{display:flex;gap:.7rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:1rem;margin-inline:-1rem}
 .banners::-webkit-scrollbar{display:none}
 .banner{
   position:relative;flex:0 0 100%;scroll-snap-align:center;border-radius:var(--radius);overflow:hidden;
@@ -97,7 +97,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .dot.on{width:18px;background:var(--gold)}
 
 /* category circles */
-.cats-row{display:flex;gap:.85rem;overflow-x:auto;padding:.5rem 0 .9rem;scrollbar-width:none}
+.cats-row{display:flex;gap:.85rem;overflow-x:auto;padding:.5rem 1rem .9rem;margin-inline:-1rem;scrollbar-width:none}
 .cats-row::-webkit-scrollbar{display:none}
 .cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:72px;background:none;border:0;cursor:pointer;color:var(--cream)}
 .cat-img{
@@ -112,7 +112,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .rail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
 .rail-head h2{font-size:1rem;color:var(--cream)}
 .link{background:none;border:0;color:var(--gold);font-size:.75rem;font-weight:700;cursor:pointer}
-.rail{display:flex;gap:.7rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.3rem}
+.rail{display:flex;gap:.7rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 1rem .3rem;margin-inline:-1rem}
 .rail::-webkit-scrollbar{display:none}
 .rcard{
   flex:0 0 156px;background:var(--card);border:1px solid var(--line);border-radius:16px;

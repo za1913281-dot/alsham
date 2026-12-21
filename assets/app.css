@@ -415,3 +415,37 @@ body.bot-open .leaflet-container{visibility:hidden}
 .track-box .btn-gold{width:100%}
 .ord-total{border-top:1px solid var(--line);margin-top:.35rem;padding-top:.45rem}
 .ord-total span{color:var(--gold-l);font-weight:800}
+/* تسجيل بيانات العميل */
+.signup[hidden]{display:none}
+.signup{
+  position:fixed;inset:0;z-index:300;background:var(--bg);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:1.6rem 1.3rem calc(1.6rem + env(safe-area-inset-bottom));
+  max-width:480px;margin:0 auto;overflow:auto;
+}
+.su-close{position:absolute;top:14px;inset-inline-end:14px}
+.su-logo{font-size:1.5rem;font-weight:900;color:var(--gold);text-align:center;letter-spacing:.5px}
+.su-title{text-align:center;font-size:1.1rem;margin:.5rem 0 .2rem;color:var(--cream)}
+.su-sub{text-align:center;color:var(--muted);font-size:.78rem;margin:0 0 1.1rem;line-height:1.7}
+.su-avatar{
+  width:88px;height:88px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:center;
+  background:var(--card);border:2px dashed rgba(224,185,75,.55);color:var(--gold-l);
+  font-size:1.6rem;font-weight:900;cursor:pointer;overflow:hidden;position:relative;
+}
+.su-avatar img{width:100%;height:100%;object-fit:cover}
+.signup .fld{margin-top:.65rem}
+.signup .btn-gold{width:100%;margin-top:1.1rem}
+.me-card{
+  display:flex;align-items:center;gap:.75rem;background:var(--card);
+  border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem;margin-bottom:.7rem;
+}
+.me-avatar{
+  width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:#2b2119;color:var(--gold-l);font-weight:900;font-size:1.05rem;
+  overflow:hidden;border:1px solid rgba(224,185,75,.35);
+}
+.me-avatar img{width:100%;height:100%;object-fit:cover}
+.me-tx{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1}
+.me-tx b{color:var(--cream);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-tx small{color:var(--muted);font-size:.75rem}
+.me-card .link{font-size:.72rem;color:var(--gold-l);padding:0;white-space:nowrap}

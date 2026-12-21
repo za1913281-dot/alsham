@@ -781,6 +781,7 @@ function bind() {
 
   $('#goCheckout').addEventListener('click', () => {
     if (!cart.length) return;
+    renderProfile();
     hideSheet('#cartSheet');
     showSheet('#checkoutSheet');
   });
@@ -829,6 +830,84 @@ function currentChip() {
   return on ? on.dataset.cat : 'all';
 }
 
+/* ===== بيانات العميل ===== */
+const PROFILE_KEY = 'alsham_profile';
+let suPhotoData = '';
+
+function getProfile() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null'); } catch (e) { return null; }
+}
+
+function renderProfile() {
+  const p = getProfile();
+  const av = $('#meAvatar');
+  if (!av) return;
+  av.innerHTML = '';
+  if (p && p.photo) { const im = new Image(); im.src = p.photo; im.alt = ''; av.appendChild(im); }
+  else if (p && p.name) av.textContent = p.name.trim().charAt(0);
+  $('#meName').textContent = (p && p.name) ? p.name : 'بياناتك';
+  $('#mePhone').textContent = (p && p.phone) ? p.phone : 'اضغط «تعديل بياناتي»';
+  if (p) {
+    if (!$('#fName').value) $('#fName').value = p.name || '';
+    if (!$('#fPhone').value) $('#fPhone').value = p.phone || '';
+  }
+}
+
+function openSignup(edit) {
+  const p = getProfile() || {};
+  suPhotoData = p.photo || '';
+  $('#suName').value = p.name || '';
+  $('#suPhone').value = p.phone || '';
+  $('#suErr').hidden = true;
+  $('#suClose').hidden = !edit;
+  const img = $('#suPhoto'), ph = $('#suPhotoPh');
+  if (suPhotoData) { img.src = suPhotoData; img.hidden = false; ph.hidden = true; }
+  else { img.hidden = true; ph.hidden = false; }
+  $('#signup').hidden = false;
+}
+
+function closeSignup() { $('#signup').hidden = true; }
+
+function bindSignup() {
+  $('#suPhotoInput').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const max = 260;
+        const sc = Math.min(1, max / Math.max(im.width, im.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.round(im.width * sc);
+        cv.height = Math.round(im.height * sc);
+        cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+        suPhotoData = cv.toDataURL('image/jpeg', 0.82);
+        $('#suPhoto').src = suPhotoData;
+        $('#suPhoto').hidden = false;
+        $('#suPhotoPh').hidden = true;
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(f);
+  });
+  $('#suSave').addEventListener('click', () => {
+    const nm = $('#suName').value.trim();
+    const ph = $('#suPhone').value.trim();
+    const err = $('#suErr');
+    if (nm.length < 2) { err.textContent = 'اكتب اسمك.'; err.hidden = false; return; }
+    if (!/^01[0125][0-9]{8}$/.test(ph)) { err.textContent = 'رقم الموبايل لازم ١١ رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.'; err.hidden = false; return; }
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: nm, phone: ph, photo: suPhotoData || '', saved: true }));
+    err.hidden = true;
+    closeSignup();
+    renderProfile();
+    $('#fName').value = nm;
+    $('#fPhone').value = ph;
+  });
+  $('#suClose').addEventListener('click', closeSignup);
+  $('#meEdit').addEventListener('click', () => openSignup(true));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const sp = $('#splash');
   if (sp) setTimeout(() => { sp.classList.add('off'); setTimeout(() => sp.remove(), 500); }, 900);
@@ -838,6 +917,9 @@ document.addEventListener('DOMContentLoaded', () => {
   syncBadge();
   bind();
   renderMyOrders();
+  bindSignup();
+  renderProfile();
+  if (!getProfile()) setTimeout(() => openSignup(false), 1100);
   const last = localStorage.getItem('alsham_last_order');
   if (last) $('#trackNum').value = orderNumText(last);
 });

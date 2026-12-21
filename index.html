@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=35">
+<link rel="stylesheet" href="assets/app.css?v=36">
 </head>
 <body>
 
@@ -21,6 +21,24 @@
     <small>مأكولات ومشروبات سورية · أسيوط</small>
     <div class="splash-bar"><i></i></div>
   </div>
+
+
+  <!-- تسجيل بيانات العميل -->
+  <section class="signup" id="signup" hidden>
+    <button class="ico-btn su-close" id="suClose" aria-label="إغلاق" hidden>✕</button>
+    <div class="su-logo">الشام</div>
+    <h2 class="su-title">سجّل بياناتك</h2>
+    <p class="su-sub">اسمك ورقم موبايلك بس، عشان نعرف نوصّلك الطلب.</p>
+    <label class="su-avatar" for="suPhotoInput">
+      <img id="suPhoto" alt="" hidden>
+      <span id="suPhotoPh">+</span>
+    </label>
+    <input type="file" id="suPhotoInput" accept="image/*" hidden>
+    <label class="fld"><span>الاسم</span><input id="suName" placeholder="اسمك"></label>
+    <label class="fld"><span>رقم الموبايل</span><input id="suPhone" inputmode="numeric" placeholder="01xxxxxxxxx" dir="ltr"></label>
+    <p class="err" id="suErr" hidden></p>
+    <button class="btn-gold" id="suSave">حفظ</button>
+  </section>
 
   <!-- الشريط العلوي -->
   <header class="topbar">
@@ -105,6 +123,11 @@
 
   <main id="view-account" class="view" hidden>
     <div class="sec-title"><h2>حسابي</h2></div>
+    <div class="me-card">
+      <div class="me-avatar" id="meAvatar"></div>
+      <div class="me-tx"><b id="meName">—</b><small id="mePhone" dir="ltr">—</small></div>
+      <button class="link" id="meEdit">تعديل بياناتي</button>
+    </div>
     <div class="acc-card">
       <div class="acc-row"><span>المطعم</span><b>الشام للمأكولات والمشروبات السورية</b></div>
       <div class="acc-row"><span>الفرع</span><b>أسيوط، شارع الأزهر، أمام أبراج القضاة</b></div>
@@ -232,7 +255,7 @@
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/menu.js?v=35"></script>
-<script src="assets/app.js?v=35"></script>
+<script src="assets/menu.js?v=36"></script>
+<script src="assets/app.js?v=36"></script>
 </body>
 </html>

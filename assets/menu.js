@@ -117,7 +117,6 @@ window.MENU={
    "id": "broasted",
    "name": "وجبات بروستد",
    "img": "img/shawarma-plate.jpg",
-   "img": null,
    "items": [
     {
      "name": "وجبة ٢ قطعة صدر",
@@ -275,7 +274,6 @@ window.MENU={
    "id": "sand-gharbi",
    "name": "ساندوتشات الغربي عيش سوري",
    "img": "img/kebab.jpg",
-   "img": null,
    "items": [
     {
      "name": "كرسبي",
@@ -373,7 +371,6 @@ window.MENU={
    "id": "maria",
    "name": "ماريا وفطائر كساديا",
    "img": "img/mixed-grill.jpg",
-   "img": null,
    "items": [
     {
      "name": "ماريا فراخ",
@@ -405,7 +402,6 @@ window.MENU={
    "id": "torta",
    "name": "تورتة الشاورما",
    "img": "img/shawarma-spit.jpg",
-   "img": null,
    "items": [
     {
      "name": "تورتة شاورما ١ دور",
@@ -427,7 +423,6 @@ window.MENU={
    "id": "fatta",
    "name": "فتة الشاورما",
    "img": "img/falafel.jpg",
-   "img": null,
    "items": [
     {
      "name": "فتة شاورما فراخ",
@@ -456,7 +451,6 @@ window.MENU={
    "id": "awzan",
    "name": "أوزان الشاورما",
    "img": "img/shawarma-plate.jpg",
-   "img": null,
    "items": [
     {
      "name": "وجبة شاورما ٢٠٠ جرام",
@@ -537,7 +531,6 @@ window.MENU={
    "id": "drinks",
    "name": "المشروبات",
    "img": "img/fries.jpg",
-   "img": null,
    "items": [
     {
      "name": "مكس كولا",
@@ -561,7 +554,6 @@ window.MENU={
    "id": "kids",
    "name": "وجبات الأطفال",
    "img": "img/kebab.jpg",
-   "img": null,
    "items": [
     {
      "name": "شاورما فراخ وسط + بطاطس + عصير",

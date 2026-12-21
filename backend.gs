@@ -186,3 +186,7 @@ function doGet(e) {
 
   return out_({ ok: false, error: 'unknown_action' }, callback);
 }
+
+var __g = Function('return this')();
+__g.doGet = doGet;
+__g.doPost = doPost;

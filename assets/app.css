@@ -238,14 +238,14 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .cart-foot{padding:.7rem 1rem calc(.9rem + env(safe-area-inset-bottom));border-top:1px solid #e4d3ba;background:var(--cream);position:sticky;bottom:0}
 .tot{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:.6rem;color:#241a12}
 .tot b{color:#6B1D2A;font-size:1.15rem}
-.cart-sheet .btn-gold{background:#6B1D2A;color:#fff}
+.cart-sheet .btn-gold{background:linear-gradient(180deg,#E0B94B,#C9A227);color:#1a1204;border:0}
 .cart-sheet .fld>span{color:#7d6a58}
 .cart-sheet .fld input{background:#fff;border-color:#e4d3ba;color:#241a12}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .seg label{cursor:pointer}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg i{display:block;text-align:center;padding:.55rem;border-radius:12px;border:1px solid #e4d3ba;background:#fff;font-style:normal;font-weight:700;font-size:.8rem;color:#7d6a58}
-.seg input:checked+i{background:#6B1D2A;border-color:#6B1D2A;color:#fff}
+.seg input:checked+i{background:linear-gradient(180deg,#E0B94B,#C9A227);border-color:#C9A227;color:#1a1204}
 .err{color:#a32017;font-size:.78rem;background:#fdeceb;border-radius:10px;padding:.5rem .7rem;margin:0}
 
 /* done */

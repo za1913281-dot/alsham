@@ -433,6 +433,11 @@ function renderTimeline(status, num) {
   });
   wrap.appendChild(ul);
 
+  const mapWrap = el('div', 'map-wrap lg');
+  const mapDiv = el('div'); mapDiv.id = 'map2';
+  mapWrap.appendChild(mapDiv);
+  wrap.appendChild(mapWrap);
+
   const cap = el('div', 'captain');
   const av = el('div', 'captain-av', '👤');
   const info = el('div');
@@ -441,10 +446,6 @@ function renderTimeline(status, num) {
   cap.append(av, info);
   wrap.appendChild(cap);
 
-  const mapWrap = el('div', 'map-wrap lg');
-  const mapDiv = el('div'); mapDiv.id = 'map2';
-  mapWrap.appendChild(mapDiv);
-  wrap.appendChild(mapWrap);
   initMap('map2');
 }
 

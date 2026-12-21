@@ -24,6 +24,7 @@ function getSheet_() {
     sh.appendRow(HEADERS);
     sh.setRightToLeft(true);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sh.getRange(2, 4, 500, 1).setNumberFormat('@');
     sh.setFrozenRows(1);
   }
   var sheet = ss.getSheetByName(SHEET_NAME);
@@ -107,6 +108,10 @@ function doPost(e) {
       total,
       'جديد'
     ]);
+    var last = sheet.getLastRow();
+    sheet.getRange(last, 2, 1, 3).setNumberFormat('@');
+    sheet.getRange(last, 2).setValue(stamp);
+    sheet.getRange(last, 4).setValue(phone);
 
     return out_({ ok: true, number: number });
   } catch (err) {

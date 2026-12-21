@@ -424,7 +424,8 @@ body.bot-open .leaflet-container{visibility:hidden}
   max-width:480px;margin:0 auto;overflow:auto;
 }
 .su-close{position:absolute;top:14px;inset-inline-end:14px}
-.su-logo{font-size:1.5rem;font-weight:900;color:var(--gold);text-align:center;letter-spacing:.5px}
+.su-logo{display:flex;justify-content:center;margin-bottom:.2rem}
+.su-logo img{height:96px;width:auto;display:block}
 .su-title{text-align:center;font-size:1.1rem;margin:.5rem 0 .2rem;color:var(--cream)}
 .su-sub{text-align:center;color:var(--muted);font-size:.78rem;margin:0 0 1.1rem;line-height:1.7}
 .su-avatar{

@@ -50,7 +50,8 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .locbar span{flex:1;text-align:start}
 
 /* views */
-.view{padding:0 1rem calc(72px + 5.6rem)}
+.view{padding:0 1rem calc(72px + 1.8rem)}
+#view-home{padding-bottom:calc(72px + 5.6rem)}
 .sec-title{padding:.6rem 0 .4rem}
 .sec-title h2{font-size:1.1rem;color:var(--cream)}
 

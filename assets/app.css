@@ -434,7 +434,7 @@ body.bot-open .leaflet-container{visibility:hidden}
 }
 .su-avatar img{width:100%;height:100%;object-fit:cover}
 .signup .fld{margin-top:.65rem}
-.signup .btn-gold{width:100%;margin-top:1.1rem}
+.signup .btn-gold{width:100%;margin-top:1.1rem;flex:0 0 auto;padding:.9rem}
 .me-card{
   display:flex;align-items:center;gap:.75rem;background:var(--card);
   border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem;margin-bottom:.7rem;

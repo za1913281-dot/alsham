@@ -10,11 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=25">
+<link rel="stylesheet" href="assets/app.css?v=27">
 </head>
 <body>
 
 <div class="app" id="app">
+
+  <div class="splash" id="splash">
+    <div class="splash-logo">الشام</div>
+    <small>مأكولات ومشروبات سورية · أسيوط</small>
+    <div class="splash-bar"><i></i></div>
+  </div>
 
   <!-- الشريط العلوي -->
   <header class="topbar">
@@ -73,6 +79,7 @@
       </div>
     </div>
     <div class="chips" id="chips"></div>
+    <div class="cat-page-head" id="catPageHead" hidden></div>
     <div id="menuBody"></div>
   </main>
 
@@ -84,6 +91,8 @@
       <div id="trackOut" class="track-out" hidden></div>
     </div>
     <div id="timelineWrap" hidden></div>
+    <div class="sec-title"><h2>طلباتي السابقة</h2></div>
+    <div id="myOrders"></div>
   </main>
 
   <main id="view-offers" class="view" hidden>
@@ -105,6 +114,12 @@
       <a class="btn-gold" href="tel:01050908519">اتصل بالمطعم</a>
       <a class="btn-line" href="https://wa.me/201050908519" target="_blank" rel="noopener">واتساب</a>
       <a class="btn-line" href="https://www.facebook.com/ElShaam.Asyut" target="_blank" rel="noopener">صفحة المطعم</a>
+    </div>
+    <div class="sec-title"><h2>عن المطعم</h2></div>
+    <div class="about-card">
+      <p>الشام للمأكولات والمشروبات السورية بأسيوط — شاورما ومشاوي ووجبات عائلية، معمولة على الطريقة السورية.</p>
+      <div class="acc-row"><span>العنوان</span><b>أسيوط، شارع الأزهر، أمام أبراج القضاة</b></div>
+      <div class="acc-row"><span>مواعيد العمل</span><b>اتصل بالمطعم للتأكد من المواعيد</b></div>
     </div>
     <div class="map-wrap"><div id="map"></div></div>
   </main>
@@ -141,6 +156,7 @@
     <div class="item-top"><h2 id="itemName"></h2><div class="item-price" id="itemPrice"></div></div>
     <p class="item-desc" id="itemDesc"></p>
     <div id="itemOpts"></div>
+    <div id="itemExtras"></div>
     <label class="fld"><span>ملاحظات</span><input id="itemNotes" placeholder="مثال: بدون بصل، حار زيادة"></label>
     <div class="rel" id="itemRel"></div>
   </div>
@@ -196,6 +212,12 @@
   </div>
 </section>
 
+<section class="sheet notif-sheet" id="notifSheet" hidden>
+  <div class="sheet-grab"></div>
+  <div class="sheet-head"><h3>الإشعارات</h3><button class="ico-btn" id="notifClose" aria-label="إغلاق">✕</button></div>
+  <div class="notif-body" id="notifBody"></div>
+</section>
+
 <div class="scrim" id="scrim" hidden></div>
 
 <button class="bot-fab" id="botBtn" aria-label="مساعد الشام">
@@ -208,7 +230,7 @@
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/menu.js?v=25"></script>
-<script src="assets/app.js?v=25"></script>
+<script src="assets/menu.js?v=27"></script>
+<script src="assets/app.js?v=27"></script>
 </body>
 </html>

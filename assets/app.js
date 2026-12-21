@@ -44,6 +44,7 @@ const arNum = (n) => Number(n).toLocaleString('ar-EG', { useGrouping: false });
 let cart = loadCart();
 let currentItem = null;
 let currentQty = 1;
+let currentExtras = [];
 
 function loadCart() {
   try { const r = localStorage.getItem(CART_KEY); return r ? JSON.parse(r) : []; } catch (e) { return []; }
@@ -188,6 +189,24 @@ function renderMenu() {
 
 function selectCat(id) {
   document.querySelectorAll('#chips .chip').forEach((b) => b.classList.toggle('on', b.dataset.cat === id));
+  const head = $('#catPageHead');
+  const cat = CATS.find((c) => c.id === id);
+  head.innerHTML = '';
+  if (cat) {
+    head.hidden = false;
+    const img = el('div', 'cat-page-img');
+    if (cat.img) { const i = el('img'); i.src = cat.img; i.alt = cat.name; img.appendChild(i); }
+    const tx = el('div', 'cat-page-tx');
+    tx.appendChild(el('h2', null, cat.name));
+    tx.appendChild(el('small', null, arNum(cat.items.length) + ' صنف'));
+    const back = el('button', 'link', 'كل الأقسام');
+    back.type = 'button';
+    back.addEventListener('click', () => { head.hidden = true; selectCat('all'); });
+    tx.appendChild(back);
+    head.append(img, tx);
+  } else {
+    head.hidden = true;
+  }
   renderMenuBody(id, $('#q2').value.trim());
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -278,6 +297,31 @@ function openItem(cat, item) {
     currentItem.price = item.prices[0];
     currentItem.sizeLabel = (Array.isArray(cat.sizes) && cat.sizes[0]) ? cat.sizes[0] : '';
   }
+  const ext = $('#itemExtras');
+  ext.innerHTML = '';
+  currentExtras = [];
+  const exCat = CATS.find((c) => c.id === 'extras');
+  if (exCat && exCat.items.length) {
+    const g = el('div', 'opt-group');
+    g.appendChild(el('h4', null, 'إضافات (اختياري)'));
+    const wrap = el('div', 'exts');
+    exCat.items.slice(0, 6).forEach((x) => {
+      const b = el('button', 'ext');
+      b.type = 'button';
+      b.appendChild(el('span', null, x.name));
+      b.appendChild(el('b', null, priceText(x)));
+      b.addEventListener('click', () => {
+        const i = currentExtras.findIndex((e) => e.name === x.name);
+        if (i >= 0) { currentExtras.splice(i, 1); b.classList.remove('on'); }
+        else { currentExtras.push({ name: x.name, price: priceOf(x) }); b.classList.add('on'); }
+        updateItemTotal();
+      });
+      wrap.appendChild(b);
+    });
+    g.appendChild(wrap);
+    ext.appendChild(g);
+  }
+
   const rel = $('#itemRel');
   rel.innerHTML = '';
   const others = (cat.items || []).filter((x) => x !== item).slice(0, 4);
@@ -302,12 +346,15 @@ function openItem(cat, item) {
 }
 
 function updateItemTotal() {
-  $('#itemTotal').textContent = money(currentItem.price * currentQty);
+  const ex = currentExtras.reduce((s, e) => s + e.price, 0);
+  $('#itemTotal').textContent = money((currentItem.price + ex) * currentQty);
 }
 
 function addCurrentToCart() {
-  const name = currentItem.item.name;
-  addToCart(name, currentItem.price, $('#itemNotes').value.trim(), currentItem.sizeLabel || '');
+  const ex = currentExtras.reduce((s, e) => s + e.price, 0);
+  const exNames = currentExtras.map((e) => e.name).join(' + ');
+  const name = currentItem.item.name + (exNames ? ' + ' + exNames : '');
+  addToCart(name, currentItem.price + ex, $('#itemNotes').value.trim(), currentItem.sizeLabel || '');
   hideSheet('#itemSheet');
   openCart();
 }
@@ -419,6 +466,13 @@ async function submitOrder(e) {
     hideSheet('#checkoutSheet');
     showSheet('#doneSheet');
     localStorage.setItem('alsham_last_order', num);
+    try {
+      const all = JSON.parse(localStorage.getItem('alsham_orders') || '[]');
+      all.unshift({ num: num, total: payload.total, type: payload.type, address: payload.address, items: payload.items, date: new Date().toISOString() });
+      localStorage.setItem('alsham_orders', JSON.stringify(all.slice(0, 20)));
+    } catch (e) {}
+    renderMyOrders();
+    renderNotifs();
   } catch (ex) {
     err.textContent = 'مش قادرين نرسل الطلب دلوقتي. جرّب تاني أو كلم المطعم على 01050908519.';
     err.hidden = false;
@@ -515,6 +569,88 @@ function renderTimeline(status, num) {
   window.scrollTo(0, 0);
 }
 
+function myOrders() {
+  try { return JSON.parse(localStorage.getItem('alsham_orders') || '[]'); } catch (e) { return []; }
+}
+
+function arDate(iso) {
+  try { return new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }); } catch (e) { return ''; }
+}
+
+function renderMyOrders() {
+  const box = $('#myOrders');
+  if (!box) return;
+  box.innerHTML = '';
+  const list = myOrders();
+  if (!list.length) {
+    const n = el('div', 'empty-note');
+    n.appendChild(el('b', null, 'مفيش طلبات سابقة'));
+    n.appendChild(el('span', null, 'أول ما تطلب، طلبك هيظهر هنا وتقدر تتابعه.'));
+    box.appendChild(n);
+    return;
+  }
+  list.forEach((o) => {
+    const c = el('div', 'ord-card');
+    const top = el('div', 'ord-card-top');
+    const tx = el('div');
+    tx.appendChild(el('b', null, orderNumText(o.num)));
+    tx.appendChild(el('small', null, arDate(o.date) + (o.type === 'pickup' ? ' · استلام' : ' · توصيل')));
+    top.appendChild(tx);
+    top.appendChild(el('div', 'price', money(o.total)));
+    c.appendChild(top);
+    const det = el('div', 'ord-det');
+    det.hidden = true;
+    (o.items || []).forEach((it) => {
+      const row = el('div', 'ord-line');
+      row.appendChild(el('span', null, it.name));
+      row.appendChild(el('b', null, money(it.qty) + ' × ' + money(it.price)));
+      det.appendChild(row);
+    });
+    if (o.address) {
+      const ad = el('div', 'ord-line');
+      ad.appendChild(el('span', null, 'العنوان'));
+      ad.appendChild(el('b', null, o.address));
+      det.appendChild(ad);
+    }
+    c.appendChild(det);
+    const acts = el('div', 'ord-acts');
+    const b1 = el('button', 'link', 'تفاصيل الطلب');
+    b1.type = 'button';
+    b1.addEventListener('click', () => { det.hidden = !det.hidden; b1.textContent = det.hidden ? 'تفاصيل الطلب' : 'إخفاء التفاصيل'; });
+    const b2 = el('button', 'link', 'تتبع');
+    b2.type = 'button';
+    b2.addEventListener('click', () => {
+      $('#trackNum').value = orderNumText(o.num);
+      window.scrollTo(0, 0);
+      trackOrder();
+    });
+    acts.append(b1, b2);
+    c.appendChild(acts);
+    box.appendChild(c);
+  });
+}
+
+function renderNotifs() {
+  const box = $('#notifBody');
+  if (!box) return;
+  box.innerHTML = '';
+  const list = myOrders();
+  if (!list.length) {
+    const n = el('div', 'empty-note');
+    n.appendChild(el('b', null, 'مفيش إشعارات'));
+    n.appendChild(el('span', null, 'هتلاقي هنا أي تحديث على طلباتك.'));
+    box.appendChild(n);
+    return;
+  }
+  list.slice(0, 6).forEach((o) => {
+    const c = el('div', 'notif');
+    c.appendChild(el('b', null, 'طلبك ' + orderNumText(o.num)));
+    c.appendChild(el('span', null, 'المطعم استلم الطلب وهيراجعه ويحدد المندوب.'));
+    c.appendChild(el('small', null, arDate(o.date)));
+    box.appendChild(c);
+  });
+}
+
 async function trackOrder() {
   const num = orderNumKey($('#trackNum').value.trim());
   const out = $('#trackOut');
@@ -587,6 +723,7 @@ function goTab(name) {
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === name));
   window.scrollTo({ top: 0 });
   const ap = document.querySelector('.app'); if (ap) ap.scrollTop = 0;
+  if (name === 'orders') renderMyOrders();
   if (name === 'account' && !window.__mapReady) initMap('map');
 }
 
@@ -623,6 +760,8 @@ function bind() {
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goTab(b.dataset.go)));
 
   $('#cartBtn').addEventListener('click', openCart);
+  $('#bellBtn').addEventListener('click', () => { renderNotifs(); showSheet('#notifSheet'); });
+  $('#notifClose').addEventListener('click', () => hideSheet('#notifSheet'));
   $('#cartClose').addEventListener('click', () => hideSheet('#cartSheet'));
   $('#itemClose').addEventListener('click', () => hideSheet('#itemSheet'));
   $('#coClose').addEventListener('click', () => hideSheet('#checkoutSheet'));
@@ -684,11 +823,14 @@ function currentChip() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const sp = $('#splash');
+  if (sp) setTimeout(() => { sp.classList.add('off'); setTimeout(() => sp.remove(), 500); }, 900);
   renderHome();
   renderMenu();
   renderCart();
   syncBadge();
   bind();
+  renderMyOrders();
   const last = localStorage.getItem('alsham_last_order');
-  if (last) $('#trackNum').value = last;
+  if (last) $('#trackNum').value = orderNumText(last);
 });

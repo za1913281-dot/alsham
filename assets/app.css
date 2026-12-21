@@ -403,3 +403,8 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .bot-body{flex:1;overflow:auto}
 
 body.bot-open .leaflet-container{visibility:hidden}
+
+.cart-foot .btn-gold{width:100%}
+.cart-sheet .fld{margin-top:.55rem;gap:.25rem}
+.cart-sheet .fld input{padding:.6rem .8rem}
+.cart-sheet .tot{margin-top:.7rem;margin-bottom:.3rem}

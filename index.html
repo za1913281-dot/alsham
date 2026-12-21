@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=32">
+<link rel="stylesheet" href="assets/app.css?v=33">
 </head>
 <body>
 
@@ -192,10 +192,12 @@
     </div>
     <label class="fld" id="addrField"><span>العنوان</span><input id="fAddr" placeholder="الشارع، العمارة، الدور، علامة مميزة"></label>
     <label class="fld"><span>ملاحظات</span><input id="fNotes" placeholder="أي تفاصيل تحب تضيفها"></label>
-    <div class="tot"><span>الإجمالي</span><b id="formTotal">٠</b></div>
     <p class="err" id="formErr" hidden></p>
   </form>
-  <div class="cart-foot"><button class="btn-gold" id="submitBtn">تأكيد الطلب</button></div>
+  <div class="cart-foot">
+    <div class="tot"><span>الإجمالي</span><b id="formTotal">٠</b></div>
+    <button class="btn-gold" id="submitBtn">تأكيد الطلب</button>
+  </div>
 </section>
 
 <!-- تأكيد -->
@@ -230,7 +232,7 @@
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/menu.js?v=32"></script>
-<script src="assets/app.js?v=32"></script>
+<script src="assets/menu.js?v=33"></script>
+<script src="assets/app.js?v=33"></script>
 </body>
 </html>

@@ -408,3 +408,6 @@ body.bot-open .leaflet-container{visibility:hidden}
 .cart-sheet .fld{margin-top:.55rem;gap:.25rem}
 .cart-sheet .fld input{padding:.6rem .8rem}
 .cart-sheet .tot{margin-top:.7rem;margin-bottom:.3rem}
+
+.cart-foot .tot{margin:0 0 .6rem}
+.cart-sheet .cart-body{padding-bottom:1.2rem}

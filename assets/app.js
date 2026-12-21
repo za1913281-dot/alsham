@@ -51,7 +51,7 @@ function priceText(it) {
 
 /* ===== الرئيسية ===== */
 const BANNERS = [
-  { cat: 'family', name: 'وجبة عائلية ١', tag: 'تكفي الأهل', desc: 'قطعة بروست + كرسبي + ربع فراخ + ربع فاهيتا، مع أرز وكريمة وبطاطس وعيش سوري' },
+  { cat: 'family', name: 'وجبة عائلية ١', img: 'img/mixed-grill.jpg', tag: 'تكفي الأهل', desc: 'قطعة بروست + كرسبي + ربع فراخ + ربع فاهيتا، مع أرز وكريمة وبطاطس وعيش سوري' },
   { cat: 'sand-shawarma', name: 'ساندوتش شاورما فراخ', tag: 'الأشهر عندنا', desc: 'شاورما فراخ عيش سوري' },
   { cat: 'shawaya', name: 'دجاجة شواية سوري', tag: 'مشاوي على الفحم', desc: 'شواية سوري على الفحم' }
 ];
@@ -71,7 +71,7 @@ function renderHome() {
     const c = CATS.find((x) => x.id === b.cat);
     const it = findItem(b.cat, b.name);
     const card = el('article', 'banner');
-    const img = el('img'); img.src = itemImage(c, it); img.alt = b.name; img.loading = idx === 0 ? 'eager' : 'lazy';
+    const img = el('img'); img.src = b.img || itemImage(c, it); img.alt = b.name; img.loading = idx === 0 ? 'eager' : 'lazy';
     const inner = el('div', 'banner-in');
     inner.appendChild(el('small', null, b.tag));
     inner.appendChild(el('h3', null, b.name));
@@ -240,7 +240,9 @@ function openItem(cat, item) {
   opts.innerHTML = '';
   if (Array.isArray(item.prices) && item.prices.length > 1) {
     const g = el('div', 'opt-group');
-    const h = el('h4', null, 'السعر');
+    const sizeWords = (Array.isArray(cat.sizes) ? cat.sizes.join(' ') : '');
+    const gname = /وسط|كبير|الشام/.test(sizeWords) ? 'الحجم' : 'النوع';
+    const h = el('h4', null, gname);
     h.appendChild(el('span', 'opt-badge', 'مطلوب'));
     g.appendChild(h);
     const wrap = el('div', 'opts');
@@ -418,24 +420,28 @@ function renderTimeline(status, num) {
   wrap.hidden = false;
   wrap.innerHTML = '';
 
-  if (status === 'ملغي') {
-    const n = el('div', 'empty-note');
-    n.appendChild(el('b', null, 'الطلب ملغي'));
-    n.appendChild(el('span', null, 'لو محتاج تفاصيل كلم المطعم على 01050908519.'));
-    wrap.appendChild(n);
-    return;
-  }
+  const head = el('div', 'ord-head');
+  const hb = el('div');
+  hb.appendChild(el('small', null, 'رقم الطلب'));
+  hb.appendChild(el('b', null, num));
+  head.appendChild(hb);
+  head.appendChild(el('span', 'ord-chip', status));
+  wrap.appendChild(head);
 
-  const idx = statusIndex(status);
+  const tlCard = el('div', 'tl-card');
   const ul = el('ul', 'tl');
+  const idx = statusIndex(status);
   STEPS.forEach((s, i) => {
     const li = el('li', i < idx ? 'done' : (i === idx ? 'now' : ''));
     li.appendChild(el('span', 'node', i < idx ? '✓' : arNum(i + 1)));
-    li.appendChild(el('b', null, s.t));
-    li.appendChild(el('small', null, s.s));
+    const tx = el('div', 'tl-tx');
+    tx.appendChild(el('b', null, s.t));
+    tx.appendChild(el('small', null, s.s));
+    li.appendChild(tx);
     ul.appendChild(li);
   });
-  wrap.appendChild(ul);
+  tlCard.appendChild(ul);
+  wrap.appendChild(tlCard);
 
   const mapWrap = el('div', 'map-wrap lg');
   const mapDiv = el('div'); mapDiv.id = 'map2';
@@ -443,12 +449,23 @@ function renderTimeline(status, num) {
   wrap.appendChild(mapWrap);
 
   const cap = el('div', 'captain');
-  const av = el('div', 'captain-av', '👤');
+  const av = el('div', 'captain-av');
+  av.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4S18.1 16.4 19.5 20"/></svg>';
   const info = el('div');
   info.appendChild(el('b', null, 'الكابتن هيتحدد بعد الإسناد'));
   info.appendChild(el('small', null, 'الإدارة هي اللي بتسند الطلب للمندوب'));
   cap.append(av, info);
   wrap.appendChild(cap);
+
+  const br = el('div', 'branch-card');
+  const bb = el('div');
+  bb.appendChild(el('small', null, 'الفرع'));
+  bb.appendChild(el('b', null, 'أسيوط، شارع الأزهر، أمام أبراج القضاة'));
+  br.appendChild(bb);
+  const call = el('a', 'btn-line sm', 'اتصل بالمطعم');
+  call.href = 'tel:' + BIZ.phone;
+  br.appendChild(call);
+  wrap.appendChild(br);
 
   initMap('map2');
 }
@@ -522,6 +539,7 @@ function goTab(name) {
   Object.keys(VIEWS).forEach((k) => { $(VIEWS[k]).hidden = k !== name; });
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === name));
   window.scrollTo({ top: 0 });
+  const ap = document.querySelector('.app'); if (ap) ap.scrollTop = 0;
   if (name === 'account' && !window.__mapReady) initMap('map');
 }
 
@@ -538,10 +556,14 @@ function initMap(id) {
   const node = document.getElementById(id || 'map');
   if (!node || node.__inited) return;
   const lat = 27.1970622, lon = 31.1760646;
-  const map = L.map(node, { scrollWheelZoom: false, attributionControl: false }).setView([lat, lon], 16);
+  const map = L.map(node, { scrollWheelZoom: false, attributionControl: false }).setView([lat, lon], 17);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
-  L.circleMarker([lat, lon], { radius: 8, color: '#C9A227', weight: 3, fillColor: '#C9A227', fillOpacity: .9 })
-    .addTo(map).bindPopup('الشام — شارع الأزهر، أمام أبراج القضاة');
+  const pin = L.divIcon({
+    className: 'pin-wrap',
+    html: '<svg width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 32 26.6 32 16A15 15 0 1 0 2 16c0 10.6 15 27 15 27z" fill="#C9A227" stroke="#0C0A08" stroke-width="2"/><circle cx="17" cy="16" r="5.6" fill="#0C0A08"/></svg>',
+    iconSize: [34, 44], iconAnchor: [17, 43], popupAnchor: [0, -40]
+  });
+  L.marker([lat, lon], { icon: pin }).addTo(map).bindPopup('الشام — شارع الأزهر، أمام أبراج القضاة');
   node.__inited = true;
   if (id === 'map') window.__mapReady = true;
   setTimeout(() => map.invalidateSize(), 200);

@@ -276,8 +276,8 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .captain b{font-size:.84rem;display:block}
 .captain small{color:var(--muted);font-size:.7rem}
 .map-wrap{margin-top:.9rem;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-#map{height:230px;background:#1a1512}
-.map-wrap.lg #map{height:300px}
+#map,#map2{height:230px;background:#1a1512}
+.map-wrap.lg #map,.map-wrap.lg #map2{height:300px}
 .acc-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.4rem 1rem}
 .acc-row{display:flex;justify-content:space-between;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.8rem}
 .acc-row:last-child{border:0}

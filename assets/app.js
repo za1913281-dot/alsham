@@ -711,7 +711,7 @@ function botAnswer(qRaw) {
 
 function botSay(text, who) {
   const b = $('#botBody');
-  const m = el('div', 'msg ' + who);
+  const m = el('div', 'msg ' + (who === 'bot' ? 'from-bot' : 'from-me'));
   m.innerHTML = text;
   b.appendChild(m);
   b.scrollTop = b.scrollHeight;

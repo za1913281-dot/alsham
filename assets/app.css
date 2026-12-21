@@ -308,8 +308,8 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .bot-head{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:.6rem .8rem;color:var(--gold-l)}
 .bot-body{flex:1;overflow:auto;padding:.8rem;display:grid;gap:.5rem;align-content:start}
 .msg{max-width:88%;padding:.55rem .7rem;border-radius:12px;font-size:.8rem;line-height:1.7}
-.msg.bot{background:var(--card);border:1px solid var(--line);border-start-start-radius:4px}
-.msg.me{background:#2b2119;color:var(--cream);justify-self:end;border-start-end-radius:4px}
+.msg.from-bot{background:var(--card);border:1px solid var(--line);border-start-start-radius:4px}
+.msg.from-me{background:#2b2119;color:var(--cream);justify-self:end;border-start-end-radius:4px}
 .msg b{color:var(--gold-l)}
 .bot-form{display:flex;gap:.4rem;padding:.5rem;border-top:1px solid var(--line);background:var(--card)}
 .bot-form input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:99px;color:var(--cream);font-family:inherit;font-size:.8rem;padding:.5rem .8rem;outline:0}

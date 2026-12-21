@@ -605,9 +605,13 @@ function renderMyOrders() {
     (o.items || []).forEach((it) => {
       const row = el('div', 'ord-line');
       row.appendChild(el('span', null, it.name));
-      row.appendChild(el('b', null, money(it.qty) + ' × ' + money(it.price)));
+      row.appendChild(el('b', null, money(it.qty) + ' × ' + money(it.price) + ' = ' + money(it.qty * it.price)));
       det.appendChild(row);
     });
+    const totRow = el('div', 'ord-line ord-total');
+    totRow.appendChild(el('span', null, 'إجمالي الطلب'));
+    totRow.appendChild(el('b', null, money(o.total)));
+    det.appendChild(totRow);
     if (o.address) {
       const ad = el('div', 'ord-line');
       ad.appendChild(el('span', null, 'العنوان'));

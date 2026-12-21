@@ -411,3 +411,7 @@ body.bot-open .leaflet-container{visibility:hidden}
 
 .cart-foot .tot{margin:0 0 .6rem}
 .cart-sheet .cart-body{padding-bottom:1.2rem}
+
+.track-box .btn-gold{width:100%}
+.ord-total{border-top:1px solid var(--line);margin-top:.35rem;padding-top:.45rem}
+.ord-total span{color:var(--gold-l);font-weight:800}

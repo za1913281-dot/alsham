@@ -26,12 +26,12 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 
 /* top bar */
 .topbar{
-  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.6rem;
-  padding:.7rem 1rem .3rem;background:rgba(12,10,8,.92);backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:40;display:grid;grid-template-columns:38px 1fr 38px;
+  align-items:center;gap:.6rem;
+  padding:.55rem 1rem .3rem;background:rgba(12,10,8,.92);backdrop-filter:blur(10px);
 }
-.logo{order:-1;margin-inline-end:auto;display:flex;flex-direction:column;line-height:1.1;text-align:start}
-.logo span{font-weight:900;font-size:1.25rem;color:var(--gold)}
-.logo small{font-size:.6rem;color:var(--muted);letter-spacing:.02em}
+.logo{display:flex;align-items:center;justify-content:center}
+.logo img{height:44px;width:auto;display:block}
 .ico-btn{
   position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);
   background:var(--card);color:var(--cream);display:grid;place-items:center;cursor:pointer;

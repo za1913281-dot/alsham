@@ -448,6 +448,23 @@ function renderTimeline(status, num) {
   mapWrap.appendChild(mapDiv);
   wrap.appendChild(mapWrap);
 
+  const locBtn = el('button', 'btn-line loc-btn', 'حدد موقعي على الخريطة');
+  locBtn.type = 'button';
+  locBtn.addEventListener('click', () => {
+    if (!navigator.geolocation) { locBtn.textContent = 'جهازك مش بيدعم تحديد الموقع'; return; }
+    locBtn.textContent = 'بنجيب موقعك…';
+    navigator.geolocation.getCurrentPosition((p) => {
+      const m = window.__trackMap;
+      if (m) {
+        L.circleMarker([p.coords.latitude, p.coords.longitude], { radius: 8, color: '#2f7d4f', weight: 3, fillColor: '#2f7d4f', fillOpacity: .9 })
+          .addTo(m).bindPopup('موقعك').openPopup();
+        m.fitBounds([[27.1970622, 31.1760646], [p.coords.latitude, p.coords.longitude]], { padding: [30, 30] });
+      }
+      locBtn.textContent = 'موقعك ظهر على الخريطة';
+    }, () => { locBtn.textContent = 'مقدرناش نجيب موقعك، جرّب تاني'; });
+  });
+  wrap.appendChild(locBtn);
+
   const cap = el('div', 'captain');
   const av = el('div', 'captain-av');
   av.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4S18.1 16.4 19.5 20"/></svg>';
@@ -565,6 +582,7 @@ function initMap(id) {
   });
   L.marker([lat, lon], { icon: pin }).addTo(map).bindPopup('الشام — شارع الأزهر، أمام أبراج القضاة');
   node.__inited = true;
+  if (id === 'map2') window.__trackMap = map;
   if (id === 'map') window.__mapReady = true;
   setTimeout(() => map.invalidateSize(), 200);
 }

@@ -333,3 +333,5 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .branch-card b{display:block;color:var(--cream);font-size:.8rem;font-weight:700}
 .btn-line.sm{padding:.45rem .8rem;font-size:.75rem;white-space:nowrap}
 .pin-wrap{background:none;border:0}
+
+.loc-btn{width:100%;margin:.1rem 0 .7rem;background:var(--card);border:1px solid var(--line);color:var(--cream)}

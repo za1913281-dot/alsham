@@ -479,7 +479,7 @@ async function trackOrder() {
   try {
     const res = await API.getOrderStatus(num);
     if (res && res.ok && res.found) {
-      out.innerHTML = 'الطلب <b>' + num + '</b> — الحالة: <b>' + res.status + '</b>';
+      out.hidden = true;
       renderTimeline(res.status, num);
     } else {
       out.textContent = 'مفيش طلب بالرقم ده. راجع الرقم أو كلم المطعم.';

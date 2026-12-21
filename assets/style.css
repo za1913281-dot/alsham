@@ -6,6 +6,7 @@
   --radius:18px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;padding:0}
 body{
   font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
@@ -39,7 +40,7 @@ h1,h2,h3{margin:0;line-height:1.3;font-weight:900}
 .topnav a:hover{color:var(--burgundy)}
 .cart-btn{
   margin-inline-start:auto;position:relative;background:var(--burgundy);color:#fff;border:0;
-  width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
 }
 .cart-count{
   position:absolute;top:-4px;inset-inline-start:-4px;background:var(--gold);color:#3a2a00;
@@ -51,7 +52,7 @@ h1,h2,h3{margin:0;line-height:1.3;font-weight:900}
 /* hero */
 .hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;overflow:hidden;background:#2a1016}
 .hero-media{position:absolute;inset:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.55}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,16,.35) 0%,rgba(40,10,16,.55) 45%,rgba(40,10,16,.92) 100%)}
 .hero-in{position:relative;z-index:2;padding:4rem 0 2.6rem;color:#fff}
 .hero-kicker{font-size:.82rem;letter-spacing:.06em;color:var(--gold-soft);margin:0 0 .6rem;font-weight:700}

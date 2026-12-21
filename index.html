@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشام للمأكولات السورية بأسيوط | اطلب أونلاين</title>
+<meta name="description" content="مطعم الشام للمأكولات والمشروبات السورية بأسيوط. شاورما، مشاوي، بروستد، مقبلات ووجبات عائلية. اطلب أونلاين من الموقع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark">الشام</span>
+      <span class="brand-sub">مأكولات ومشروبات سورية</span>
+    </div>
+    <nav class="topnav">
+      <a href="#menu">المنيو</a>
+      <a href="#about">عن الشام</a>
+      <a href="#branch">الفرع</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="السلة">
+      <span class="cart-ico">🛒</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-media"><img src="img/shawarma-spit.jpg" alt="شاورما سورية"></div>
+  <div class="hero-in wrap">
+    <p class="hero-kicker">أسيوط · شارع الأزهر · أمام أبراج القضاة</p>
+    <h1>الشام<br><span>للمأكولات والمشروبات السورية</span></h1>
+    <p class="hero-line">شاورما ومشاوي وبروستد ومقبلات سورية، معمولة على أصولها.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">اطلب دلوقتي</a>
+      <a href="tel:01050908519" class="btn btn-ghost">اتصل بالمطعم</a>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-in">
+    <div class="strip-item"><b>توصيل</b><span>لكل أسيوط</span></div>
+    <div class="strip-item"><b>استلام</b><span>من الفرع</span></div>
+    <div class="strip-item"><b>الطلب</b><span>من الموقع مباشرة</span></div>
+  </div>
+</section>
+
+<main id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>المنيو</h2>
+      <p>الأسعار بالأرقام كما هي في منيو المطعم.</p>
+    </div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="wrap" id="menuBody"></div>
+</main>
+
+<section class="about" id="about">
+  <div class="wrap about-in">
+    <div class="about-txt">
+      <h2>عن الشام</h2>
+      <p>مطبخ سوري في قلب أسيوط: شاورما عربي، مشاوي على الفحم، بروستد، فتة، ماريا وكساديا، ووجبات عائلية تكفي الأهل كلهم.</p>
+      <p>كل حاجة بتتحضّر في الفرع، والطلب بيوصلك أو تستلمه من شارع الأزهر.</p>
+    </div>
+    <div class="about-img"><img src="img/hummus-pita.jpg" alt="مقبلات سورية"></div>
+  </div>
+</section>
+
+<section class="branch" id="branch">
+  <div class="wrap branch-in">
+    <div class="branch-info">
+      <h2>الفرع</h2>
+      <ul class="branch-list">
+        <li><span>العنوان</span><b>أسيوط، شارع الأزهر، أمام أبراج القضاة</b></li>
+        <li><span>الهاتف والواتساب</span><b><a href="tel:01050908519" dir="ltr">01050908519</a></b></li>
+        <li><span>فيسبوك</span><b><a href="https://www.facebook.com/ElShaam.Asyut" target="_blank" rel="noopener">صفحة المطعم</a></b></li>
+      </ul>
+      <div class="branch-actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps?q=27.1970622,31.1760647" target="_blank" rel="noopener">افتح الخريطة</a>
+        <a class="btn btn-ghost" href="https://wa.me/201050908519" target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
+    <div class="map-box"><div id="map"></div></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">الشام للمأكولات والمشروبات السورية بأسيوط</div>
+      <div class="foot-line">أسيوط، شارع الأزهر، أمام أبراج القضاة · <a href="tel:01050908519" dir="ltr">01050908519</a></div>
+    </div>
+    <div class="foot-credit">صور الأطباق من ويكيميديا كومنز برخصة المشاع الإبداعي.</div>
+  </div>
+</footer>
+
+<button class="fab-cart" id="fabCart" hidden>
+  <span id="fabCount">0 صنف</span>
+  <span id="fabTotal">0</span>
+</button>
+
+<div class="drawer-back" id="drawerBack" hidden></div>
+<aside class="drawer" id="cartDrawer" aria-label="السلة" hidden>
+  <div class="drawer-head">
+    <h3>السلة</h3>
+    <button class="icon-btn" id="closeCart" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="totals"><span>الإجمالي</span><b id="cartTotal">0</b></div>
+    <button class="btn btn-primary btn-block" id="goCheckout">إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="modal-back" id="modalBack" hidden></div>
+<section class="modal" id="checkoutModal" hidden aria-label="إتمام الطلب">
+  <div class="modal-head"><h3>إتمام الطلب</h3><button class="icon-btn" id="closeCheckout" aria-label="إغلاق">✕</button></div>
+  <form id="orderForm" class="modal-body" novalidate>
+    <label class="field"><span>الاسم</span><input id="fName" type="text" autocomplete="name" required placeholder="اسمك"></label>
+    <label class="field"><span>رقم الموبايل</span><input id="fPhone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
+    <div class="field">
+      <span>نوع الطلب</span>
+      <div class="seg">
+        <label><input type="radio" name="otype" value="delivery" checked><i>توصيل</i></label>
+        <label><input type="radio" name="otype" value="pickup"><i>استلام من الفرع</i></label>
+      </div>
+    </div>
+    <label class="field" id="addrField"><span>العنوان</span><input id="fAddr" type="text" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></label>
+    <label class="field"><span>ملاحظات (اختياري)</span><input id="fNotes" type="text" placeholder="مثال: بدون بصل، كاتشب زيادة"></label>
+    <div class="form-total"><span>الإجمالي</span><b id="formTotal">0</b></div>
+    <p class="form-err" id="formErr" hidden></p>
+    <button class="btn btn-primary btn-block" type="submit" id="submitBtn">تأكيد الطلب</button>
+  </form>
+</section>
+
+<section class="modal modal-done" id="doneModal" hidden aria-label="تم الطلب">
+  <div class="done-in">
+    <div class="done-check">✓</div>
+    <h3>تم استلام طلبك</h3>
+    <p>رقم طلبك</p>
+    <div class="done-num" id="doneNum">—</div>
+    <p class="done-note">المطعم هيبدأ يجهّز الطلب. تقدر تتابع حالة الطلب برقمه.</p>
+    <div class="done-actions">
+      <button class="btn btn-primary" id="trackBtn">تابع الطلب</button>
+      <button class="btn btn-ghost" id="doneClose">تمام</button>
+    </div>
+  </div>
+</section>
+
+<section class="modal" id="trackModal" hidden aria-label="تتبع الطلب">
+  <div class="modal-head"><h3>تتبع الطلب</h3><button class="icon-btn" id="closeTrack" aria-label="إغلاق">✕</button></div>
+  <div class="modal-body">
+    <label class="field"><span>رقم الطلب</span><input id="trackNum" type="text" dir="ltr" placeholder="رقم الطلب"></label>
+    <button class="btn btn-primary btn-block" id="trackGo">اعرف الحالة</button>
+    <div class="track-out" id="trackOut" hidden></div>
+  </div>
+</section>
+
+<button class="fab-bot" id="botBtn" aria-label="مساعد الشام">مساعد الشام</button>
+<section class="bot" id="botPanel" hidden aria-label="مساعد الشام">
+  <div class="bot-head"><b>مساعد الشام</b><button class="icon-btn" id="botClose" aria-label="إغلاق">✕</button></div>
+  <div class="bot-body" id="botBody"></div>
+  <form class="bot-form" id="botForm"><input id="botInput" type="text" placeholder="اسأل عن منيو أو أسعار أو العنوان"><button type="submit">إرسال</button></form>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/menu.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

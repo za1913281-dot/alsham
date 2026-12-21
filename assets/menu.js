@@ -159,6 +159,7 @@ window.MENU={
   {
    "id": "gharbi",
    "name": "وجبات الغربي",
+   "sizes": ["وسط ٢ قطعة", "كبير ٥ قطع", "الشام ٤ قطع"],
    "img": "img/shawarma-sandwich.jpg",
    "items": [
     {
@@ -328,6 +329,7 @@ window.MENU={
   {
    "id": "sand-shawarma",
    "name": "ساندوتشات الشاورما",
+   "sizes": ["وسط", "كبير", "الشام"],
    "img": "img/hummus-pita.jpg",
    "items": [
     {
@@ -401,6 +403,7 @@ window.MENU={
   {
    "id": "torta",
    "name": "تورتة الشاورما",
+   "sizes": ["فراخ", "لحمة"],
    "img": "img/shawarma-spit.jpg",
    "items": [
     {
@@ -422,6 +425,7 @@ window.MENU={
   {
    "id": "fatta",
    "name": "فتة الشاورما",
+   "sizes": ["وسط", "كبير"],
    "img": "img/falafel.jpg",
    "items": [
     {
@@ -450,6 +454,7 @@ window.MENU={
   {
    "id": "awzan",
    "name": "أوزان الشاورما",
+   "sizes": ["فراخ", "لحمة"],
    "img": "img/shawarma-plate.jpg",
    "items": [
     {

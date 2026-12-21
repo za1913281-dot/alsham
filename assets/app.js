@@ -247,11 +247,14 @@ function openItem(cat, item) {
     item.prices.forEach((p, idx) => {
       const b = el('button', 'opt' + (idx === 0 ? ' on' : ''));
       b.type = 'button';
-      b.append(document.createTextNode(money(p)));
+      const lab = (Array.isArray(cat.sizes) && cat.sizes[idx]) ? cat.sizes[idx] : '';
+      if (lab) { b.appendChild(el('i', 'opt-lab', lab)); }
+      b.appendChild(el('b', 'opt-price', money(p)));
       b.addEventListener('click', () => {
         wrap.querySelectorAll('.opt').forEach((x) => x.classList.remove('on'));
         b.classList.add('on');
         currentItem.price = p;
+        currentItem.sizeLabel = lab;
         $('#itemPrice').textContent = money(p);
         updateItemTotal();
       });
@@ -260,6 +263,7 @@ function openItem(cat, item) {
     g.appendChild(wrap);
     opts.appendChild(g);
     currentItem.price = item.prices[0];
+    currentItem.sizeLabel = (Array.isArray(cat.sizes) && cat.sizes[0]) ? cat.sizes[0] : '';
   }
   $('#itemPrice').textContent = money(currentItem.price);
   $('#qVal').textContent = arNum(1);

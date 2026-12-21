@@ -450,7 +450,7 @@ function renderTimeline(status, num) {
   const head = el('div', 'ord-head');
   const hb = el('div');
   hb.appendChild(el('small', null, 'رقم الطلب'));
-  hb.appendChild(el('b', null, num));
+  hb.appendChild(el('b', null, orderNumText(num)));
   head.appendChild(hb);
   head.appendChild(el('span', 'ord-chip', status));
   wrap.appendChild(head);
@@ -525,6 +525,8 @@ async function trackOrder() {
     const res = await API.getOrderStatus(num);
     if (res && res.ok && res.found) {
       out.hidden = true;
+      $('#trackNum').value = orderNumText(num);
+      $('#trackNum').value = orderNumText(num);
       renderTimeline(res.status, num);
     } else {
       out.textContent = 'مفيش طلب بالرقم ده. راجع الرقم أو كلم المطعم.';

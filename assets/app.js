@@ -806,9 +806,10 @@ function bind() {
   $('#botBtn').addEventListener('click', () => {
     const p = $('#botPanel');
     p.hidden = !p.hidden;
+    document.body.classList.toggle('bot-open', !p.hidden);
     if (!p.hidden && !$('#botBody').children.length) botSay(BOT_INTRO, 'bot');
   });
-  $('#botClose').addEventListener('click', () => { $('#botPanel').hidden = true; });
+  $('#botClose').addEventListener('click', () => { $('#botPanel').hidden = true; document.body.classList.remove('bot-open'); });
   $('#botForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const v = $('#botInput').value.trim();

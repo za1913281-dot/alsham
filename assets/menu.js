@@ -116,6 +116,7 @@ window.MENU={
   {
    "id": "broasted",
    "name": "وجبات بروستد",
+   "img": "img/shawarma-plate.jpg",
    "img": null,
    "items": [
     {
@@ -159,7 +160,7 @@ window.MENU={
   {
    "id": "gharbi",
    "name": "وجبات الغربي",
-   "img": "img/shawarma-plate.jpg",
+   "img": "img/shawarma-sandwich.jpg",
    "items": [
     {
      "name": "وجبة كرسبي",
@@ -230,7 +231,7 @@ window.MENU={
   {
    "id": "arabi",
    "name": "وجبات العربي",
-   "img": "img/shawarma-plate.jpg",
+   "img": "img/fries.jpg",
    "items": [
     {
      "name": "وجبة شاورما عربي ٢ قطعة فراخ",
@@ -273,6 +274,7 @@ window.MENU={
   {
    "id": "sand-gharbi",
    "name": "ساندوتشات الغربي عيش سوري",
+   "img": "img/kebab.jpg",
    "img": null,
    "items": [
     {
@@ -328,7 +330,7 @@ window.MENU={
   {
    "id": "sand-shawarma",
    "name": "ساندوتشات الشاورما",
-   "img": "img/shawarma-sandwich.jpg",
+   "img": "img/hummus-pita.jpg",
    "items": [
     {
      "name": "ساندوتش شاورما فراخ",
@@ -351,7 +353,7 @@ window.MENU={
   {
    "id": "extras",
    "name": "الإضافات",
-   "img": "img/fries.jpg",
+   "img": "img/hummus.jpg",
    "items": [
     {
      "name": "بطاطس",
@@ -370,6 +372,7 @@ window.MENU={
   {
    "id": "maria",
    "name": "ماريا وفطائر كساديا",
+   "img": "img/mixed-grill.jpg",
    "img": null,
    "items": [
     {
@@ -401,6 +404,7 @@ window.MENU={
   {
    "id": "torta",
    "name": "تورتة الشاورما",
+   "img": "img/shawarma-spit.jpg",
    "img": null,
    "items": [
     {
@@ -422,6 +426,7 @@ window.MENU={
   {
    "id": "fatta",
    "name": "فتة الشاورما",
+   "img": "img/falafel.jpg",
    "img": null,
    "items": [
     {
@@ -450,6 +455,7 @@ window.MENU={
   {
    "id": "awzan",
    "name": "أوزان الشاورما",
+   "img": "img/shawarma-plate.jpg",
    "img": null,
    "items": [
     {
@@ -478,7 +484,7 @@ window.MENU={
   {
    "id": "family",
    "name": "وجبات عائلية",
-   "img": "img/kebab.jpg",
+   "img": "img/shawarma-sandwich.jpg",
    "items": [
     {
      "name": "وجبة عائلية ١",
@@ -530,6 +536,7 @@ window.MENU={
   {
    "id": "drinks",
    "name": "المشروبات",
+   "img": "img/fries.jpg",
    "img": null,
    "items": [
     {
@@ -553,6 +560,7 @@ window.MENU={
   {
    "id": "kids",
    "name": "وجبات الأطفال",
+   "img": "img/kebab.jpg",
    "img": null,
    "items": [
     {

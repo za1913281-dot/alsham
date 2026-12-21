@@ -91,7 +91,7 @@ function renderHome() {
 
   const row = $('#catsRow');
   row.innerHTML = '';
-  CATS.forEach((c) => {
+  CATS.slice(0, 8).forEach((c) => {
     const b = el('button', 'cat');
     const im = el('div', 'cat-img');
     if (c.img) {

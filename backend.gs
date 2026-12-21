@@ -132,12 +132,6 @@ function doGet(e) {
     return out_({ ok: true, service: 'alsham' }, callback);
   }
 
-  if (action === 'init' && !props.getProperty(ADMIN_PROP)) {
-    var k = Utilities.getUuid().replace(/-/g, '').slice(0, 18);
-    props.setProperty(ADMIN_PROP, k);
-    return out_({ ok: true, key: k }, callback);
-  }
-
   if (action === 'check') {
     var num = clean_(p.number, 20);
     if (!num) return out_({ ok: false, error: 'missing' }, callback);

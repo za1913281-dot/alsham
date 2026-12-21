@@ -91,7 +91,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .banner-in small{color:var(--gold-l);font-size:.7rem;font-weight:700}
 .banner-in h3{font-size:1.15rem;color:#fff}
 .banner-in p{margin:0;font-size:.76rem;color:#e7dbc9;max-width:80%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.banner-in .p{color:var(--gold-l);font-weight:900;font-size:1.05rem;margin:.25rem 0 0;line-height:1.55;padding-bottom:2px}
+.banner-in .p{color:var(--gold-l);font-weight:900;font-size:1.05rem;margin:.25rem 0 0;line-height:1.7;display:block;overflow:visible;-webkit-line-clamp:none;padding-bottom:2px}
 .dots{display:flex;gap:.3rem;justify-content:center;padding:.55rem 0 .2rem}
 .dot{width:6px;height:6px;border-radius:99px;background:#3a2e24;transition:.2s}
 .dot.on{width:18px;background:var(--gold)}

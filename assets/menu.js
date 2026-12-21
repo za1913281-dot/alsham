@@ -14,7 +14,7 @@ window.MENU={
   {
    "id": "shawaya",
    "name": "فراخ شواية سوري أو فحم",
-   "img": null,
+   "img": "img/mixed-grill.jpg",
    "items": [
     {
      "name": "دجاجة شواية سوري",
@@ -41,7 +41,7 @@ window.MENU={
   {
    "id": "sada",
    "name": "فراخ سادة",
-   "img": null,
+   "img": "img/mixed-grill.jpg",
    "items": [
     {
      "name": "فرخة شواية سوري سادة",
@@ -60,7 +60,7 @@ window.MENU={
   {
    "id": "moqablat",
    "name": "المقبلات",
-   "img": "img/hummus.jpg",
+   "img": "img/falafel.jpg",
    "items": [
     {
      "name": "كريمة التوم",
@@ -159,7 +159,7 @@ window.MENU={
   {
    "id": "gharbi",
    "name": "وجبات الغربي",
-   "img": null,
+   "img": "img/shawarma-plate.jpg",
    "items": [
     {
      "name": "وجبة كرسبي",
@@ -230,7 +230,7 @@ window.MENU={
   {
    "id": "arabi",
    "name": "وجبات العربي",
-   "img": null,
+   "img": "img/shawarma-plate.jpg",
    "items": [
     {
      "name": "وجبة شاورما عربي ٢ قطعة فراخ",
@@ -478,7 +478,7 @@ window.MENU={
   {
    "id": "family",
    "name": "وجبات عائلية",
-   "img": null,
+   "img": "img/kebab.jpg",
    "items": [
     {
      "name": "وجبة عائلية ١",

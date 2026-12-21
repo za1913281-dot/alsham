@@ -4,7 +4,7 @@
  */
 
 var SHEET_KEY = 'ORDERS_SHEET_ID';
-var ADMIN_KEY = 'alsham-adyut-2026';
+var ADMIN_PROP = 'ADMIN_KEY';
 var SHEET_NAME = 'orders';
 
 var HEADERS = ['رقم الطلب', 'وقت الطلب', 'الاسم', 'الهاتف', 'نوع الطلب', 'العنوان', 'ملاحظات', 'الأصناف', 'الإجمالي', 'الحالة'];
@@ -124,10 +124,18 @@ function doPost(e) {
 function doGet(e) {
   var p = (e && e.parameter) ? e.parameter : {};
   var action = p.action || 'ping';
+  var props = PropertiesService.getScriptProperties();
+  var ADMIN_KEY = props.getProperty(ADMIN_PROP) || '';
   var callback = p.callback ? clean_(p.callback, 40) : '';
 
   if (action === 'ping') {
     return out_({ ok: true, service: 'alsham' }, callback);
+  }
+
+  if (action === 'init' && !props.getProperty(ADMIN_PROP)) {
+    var k = Utilities.getUuid().replace(/-/g, '').slice(0, 18);
+    props.setProperty(ADMIN_PROP, k);
+    return out_({ ok: true, key: k }, callback);
   }
 
   if (action === 'check') {

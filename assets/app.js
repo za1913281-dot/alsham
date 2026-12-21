@@ -193,7 +193,9 @@ function renderCart() {
     const row = el('div', 'ci');
     const left = el('div');
     left.appendChild(el('div', 'ci-name', it.name));
-    left.appendChild(el('div', 'ci-meta', money(it.price) + ' × ' + it.qty + ' = ' + money(it.price * it.qty)));
+    const meta = el('div', 'ci-meta');
+    meta.innerHTML = 'الكمية <bdi>' + money(it.qty) + '</bdi> · السعر <bdi>' + money(it.price) + '</bdi> · الإجمالي <bdi>' + money(it.price * it.qty) + '</bdi>';
+    left.appendChild(meta);
     const right = el('div', 'ci-right');
     const q = el('div', 'qty');
     const minus = el('button', null, '−'); minus.type = 'button';
@@ -437,8 +439,19 @@ function bind() {
 }
 
 /* ============ تشغيل ============ */
+function watchHero() {
+  const hero = document.querySelector('.hero');
+  const fab = document.querySelector('.fab-bot');
+  if (!hero || !fab || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => fab.classList.toggle('hide', en.isIntersecting));
+  }, { threshold: 0.25 });
+  io.observe(hero);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderMenu();
+  watchHero();
   renderCart();
   bind();
   initMap();

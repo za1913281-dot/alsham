@@ -56,7 +56,7 @@ function itemImage(cat, item) { return cat.img || 'img/mixed-grill.jpg'; }
 function priceOf(it) { return it.price != null ? it.price : (it.prices ? Math.min.apply(null, it.prices) : 0); }
 function priceText(it) {
   if (it.price != null) return money(it.price);
-  if (it.prices) return it.prices.map(money).join(' · ');
+  if (it.prices) return 'من ' + money(it.prices[0]);
   return '—';
 }
 
@@ -357,7 +357,7 @@ function renderCart() {
     const left = el('div');
     left.appendChild(el('b', null, it.name));
     const small = el('small');
-    small.innerHTML = 'الكمية <bdi>' + money(it.qty) + '</bdi>' + (it.size ? ' · ' + it.size : '');
+    small.innerHTML = 'الكمية <bdi>' + money(it.qty) + '</bdi>' + (it.size ? '<br>' + it.size : '');
     left.appendChild(small);
     if (it.note) left.appendChild(el('small', null, 'ملاحظة: ' + it.note));
     const right = el('div', 'citem-r');

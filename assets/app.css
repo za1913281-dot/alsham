@@ -348,3 +348,7 @@ h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
 .rel-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem .7rem;color:var(--cream)}
 .rel-card b{font-size:.78rem;font-weight:700;line-height:1.3}
 .rel-card span{font-size:.75rem;color:var(--gold-l);font-weight:800}
+
+#itemAdd{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex:1}
+#itemAdd .lbl{font-weight:900}
+#itemAdd .amt{background:rgba(12,10,8,.16);border-radius:10px;padding:.2rem .65rem;font-weight:900;font-size:.95rem}

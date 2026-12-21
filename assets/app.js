@@ -94,8 +94,10 @@ function renderHome() {
   CATS.forEach((c) => {
     const b = el('button', 'cat');
     const im = el('div', 'cat-img');
-    if (c.img) { const i = el('img'); i.src = c.img; i.alt = c.name; i.loading = 'eager'; im.appendChild(i); }
-    else im.textContent = '•';
+    if (c.img) {
+      im.style.backgroundImage = 'url("' + c.img + '")';
+      const i = el('img'); i.src = c.img; i.alt = c.name; i.loading = 'eager'; im.appendChild(i);
+    }
     b.append(im, el('span', null, c.name));
     b.addEventListener('click', () => { goTab('menu'); selectCat(c.id); });
     row.appendChild(b);

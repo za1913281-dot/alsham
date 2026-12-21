@@ -278,17 +278,17 @@ function updateItemTotal() {
 
 function addCurrentToCart() {
   const name = currentItem.item.name;
-  addToCart(name, currentItem.price, $('#itemNotes').value.trim());
+  addToCart(name, currentItem.price, $('#itemNotes').value.trim(), currentItem.sizeLabel || '');
   hideSheet('#itemSheet');
   openCart();
 }
 
 /* ===== السلة ===== */
-function addToCart(name, price, note) {
+function addToCart(name, price, note, size) {
   const key = name + '|' + price;
   const f = cart.find((i) => i.key === key);
   if (f) f.qty += 1;
-  else cart.push({ key, name, price, qty: 1, note: note || '' });
+  else cart.push({ key, name, price, qty: 1, note: note || '', size: size || '' });
   saveCart();
   renderCart();
   syncBadge();
@@ -328,7 +328,7 @@ function renderCart() {
     const left = el('div');
     left.appendChild(el('b', null, it.name));
     const small = el('small');
-    small.innerHTML = 'الكمية <bdi>' + money(it.qty) + '</bdi> · السعر <bdi>' + money(it.price) + '</bdi>';
+    small.innerHTML = 'الكمية <bdi>' + money(it.qty) + '</bdi>' + (it.size ? ' · ' + it.size : '');
     left.appendChild(small);
     if (it.note) left.appendChild(el('small', null, 'ملاحظة: ' + it.note));
     const right = el('div', 'citem-r');

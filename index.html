@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=22">
+<link rel="stylesheet" href="assets/app.css?v=23">
 </head>
 <body>
 
@@ -142,6 +142,7 @@
     <p class="item-desc" id="itemDesc"></p>
     <div id="itemOpts"></div>
     <label class="fld"><span>ملاحظات</span><input id="itemNotes" placeholder="مثال: بدون بصل، حار زيادة"></label>
+    <div class="rel" id="itemRel"></div>
   </div>
   <div class="item-bar">
     <div class="stepper"><button id="qMinus">−</button><span id="qVal">١</span><button id="qPlus">+</button></div>
@@ -187,9 +188,11 @@
     <div class="done-check">✓</div>
     <h3>تم استلام طلبك</h3>
     <div class="done-num" id="doneNum">—</div>
-    <p>المطعم هيراجع الطلب ويحدد المندوب. تقدر تتابع الحالة من «الطلبات».</p>
-    <button class="btn-gold" id="doneTrack">تابع الطلب</button>
-    <button class="btn-line" id="doneClose">تمام</button>
+    <p>المطعم هيراجع الطلب ويحدد المندوب.<br>تقدر تتابع الحالة من «الطلبات».</p>
+    <div class="done-acts">
+      <button class="btn-gold" id="doneTrack">تابع الطلب</button>
+      <button class="btn-line" id="doneClose">تمام</button>
+    </div>
   </div>
 </section>
 
@@ -205,7 +208,7 @@
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/menu.js?v=22"></script>
-<script src="assets/app.js?v=22"></script>
+<script src="assets/menu.js?v=23"></script>
+<script src="assets/app.js?v=23"></script>
 </body>
 </html>

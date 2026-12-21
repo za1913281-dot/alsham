@@ -28,6 +28,17 @@ const CART_KEY = 'alsham_cart_v2';
 const $ = (s) => document.querySelector(s);
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
 const money = (n) => Number(n).toLocaleString('ar-EG');
+const AR_D = '٠١٢٣٤٥٦٧٨٩';
+const toAr = (s) => String(s).replace(/[0-9]/g, (d) => AR_D[+d]);
+const toEn = (s) => String(s).replace(/[٠-٩]/g, (d) => String(AR_D.indexOf(d)));
+function orderNumText(n) {
+  const raw = String(n || '');
+  return toAr(raw.replace(/^SH-/i, 'شام-'));
+}
+function orderNumKey(s) {
+  const t = toEn(String(s || '')).replace(/\s+/g, '').replace(/^شام-/,'SH-');
+  return t.toUpperCase();
+}
 const arNum = (n) => Number(n).toLocaleString('ar-EG', { useGrouping: false });
 
 let cart = loadCart();
@@ -267,6 +278,22 @@ function openItem(cat, item) {
     currentItem.price = item.prices[0];
     currentItem.sizeLabel = (Array.isArray(cat.sizes) && cat.sizes[0]) ? cat.sizes[0] : '';
   }
+  const rel = $('#itemRel');
+  rel.innerHTML = '';
+  const others = (cat.items || []).filter((x) => x !== item).slice(0, 4);
+  if (others.length) {
+    rel.appendChild(el('h4', null, 'أصناف تانية من ' + cat.name));
+    const row = el('div', 'rel-row');
+    others.forEach((o) => {
+      const c = el('button', 'rel-card');
+      c.type = 'button';
+      c.appendChild(el('b', null, o.name));
+      c.appendChild(el('span', null, priceText(o)));
+      c.addEventListener('click', () => openItem(cat, o));
+      row.appendChild(c);
+    });
+    rel.appendChild(row);
+  }
   $('#itemPrice').textContent = money(currentItem.price);
   $('#qVal').textContent = arNum(1);
   $('#itemNotes').value = '';
@@ -386,7 +413,7 @@ async function submitOrder(e) {
     const res = await API.submitOrder(payload);
     if (!res || !res.ok) throw new Error('failed');
     const num = res.number || payload.number;
-    $('#doneNum').textContent = num;
+    $('#doneNum').textContent = orderNumText(num);
     $('#trackNum').value = num;
     cart = []; saveCart(); renderCart(); syncBadge();
     hideSheet('#checkoutSheet');
@@ -485,10 +512,11 @@ function renderTimeline(status, num) {
   wrap.appendChild(br);
 
   initMap('map2');
+  window.scrollTo(0, 0);
 }
 
 async function trackOrder() {
-  const num = $('#trackNum').value.trim();
+  const num = orderNumKey($('#trackNum').value.trim());
   const out = $('#trackOut');
   out.hidden = false;
   if (!num) { out.textContent = 'اكتب رقم الطلب الأول.'; return; }

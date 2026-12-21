@@ -463,7 +463,7 @@ async function submitOrder(e) {
     if (!res || !res.ok) throw new Error('failed');
     const num = res.number || payload.number;
     $('#doneNum').textContent = orderNumText(num);
-    $('#trackNum').value = num;
+    $('#trackNum').value = orderNumText(num);
     cart = []; saveCart(); renderCart(); syncBadge();
     hideSheet('#checkoutSheet');
     showSheet('#doneSheet');
